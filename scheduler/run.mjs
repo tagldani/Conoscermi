@@ -88,12 +88,13 @@ async function fetchCandidates() {
       const items = all.filter(i => isCandidate(i, { now: NOW, excludePaths: f.excludePaths }));
       log('feed', f.source, all.length, 'voci,', items.length, 'candidate');
       out.push(...items);
-    } catch (e) { log('feed non disponibile', f.source, e.message); }
+    } catch (e) { log('feed non disponibile', f.source, e.message, e.cause?.code || e.cause?.message || ''); }
   }
   return out;
 }
 
 async function preview() {
+  if (env.DIAG === '1') for (const f of FEEDS) { try { const r = await fetch(f.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Conoscermi/1.0)' } }); const t = await r.text(); const all = parseFeed(t, f.source); log('diag', f.source, r.status, t.length, 'byte', all.length, 'voci; date:', all.map(i => (i.published || '-').slice(0, 10)).slice(0, 12).join(',')); } catch (e) { log('diag errore', f.source, e.message, e.cause?.code || '', e.cause?.message || ''); } }
   for (const i of await fetchCandidates()) log('candidata', i.source, '|', i.title, '|', i.link, '|', i.excerpt.slice(0, 120));
 }
 

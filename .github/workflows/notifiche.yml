@@ -44,7 +44,7 @@ jobs:
 
       - name: Anteprima storie
         if: github.event_name == 'workflow_dispatch' && inputs.anteprima
-        run: node scheduler/run.mjs preview
+        run: DIAG=1 node scheduler/run.mjs preview
 
       - name: Scegli le storie positive
         run: node scheduler/run.mjs select

@@ -115,7 +115,7 @@ export function shorten(s, n) {
 
 // Esclude podcast/rubriche e titoli chiaramente negativi: meglio saltare che proporre una notizia pesante.
 const NEGATIVE = /\b(mort[eio]|uccis|vittim|guerra|strage|tragedi|crisi|disastr|incident|violenz|abus|suicid|omicid|attentat|alluvion|terremot|lutto|mai stato terminato|condann|arrest|truffa|allarme|emergenza)\w*/i;
-export function isCandidate(item, { maxAgeDays = 5, now = new Date(), excludePaths = [] } = {}) {
+export function isCandidate(item, { maxAgeDays = 7, now = new Date(), excludePaths = [] } = {}) {
   if (!item.published || now - Date.parse(item.published) > maxAgeDays * 86400000) return false;
   if (excludePaths.some(p => item.link.includes(p))) return false;
   if (NEGATIVE.test(item.title) || NEGATIVE.test(item.excerpt)) return false;

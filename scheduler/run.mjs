@@ -82,8 +82,11 @@ async function fetchCandidates() {
   const out = [];
   for (const f of FEEDS) {
     try {
-      const r = await fetch(f.url, { headers: { 'User-Agent': 'Conoscermi/1.0 (+' + SITE + ')' }, signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      let r;
+      for (let a = 1; ; a++) {
+        try { r = await fetch(f.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Conoscermi/1.0; +' + SITE + ')' }, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('HTTP ' + r.status); break; }
+        catch (e) { if (a >= 3) throw e; await new Promise(ok => setTimeout(ok, a * 4000)); }
+      }
       const all = parseFeed(await r.text(), f.source);
       const items = all.filter(i => isCandidate(i, { now: NOW, excludePaths: f.excludePaths }));
       log('feed', f.source, all.length, 'voci,', items.length, 'candidate');

@@ -24,10 +24,11 @@ test('storie solo lun–ven alle 07:15 e 18:15', () => {
   assert.deepEqual(storySlots('2026-12-09', 3).map(s => romeParts(s.at).minutes), [435, 1095]);
 });
 
-test('azioni slot: pianifica entro 90 min, invia se in ritardo < 20 min, ignora il resto', () => {
+test('azioni slot: pianifica entro 30 ore, invia se in ritardo < 20 min, ignora il resto', () => {
   const now = new Date('2026-12-09T10:00:00Z');
   assert.equal(slotAction(new Date('2026-12-09T11:00:00Z'), now), 'schedule');
-  assert.equal(slotAction(new Date('2026-12-09T12:00:00Z'), now), null);
+  assert.equal(slotAction(new Date('2026-12-10T15:00:00Z'), now), 'schedule');
+  assert.equal(slotAction(new Date('2026-12-10T17:00:00Z'), now), null);
   assert.equal(slotAction(new Date('2026-12-09T09:50:00Z'), now), 'now');
   assert.equal(slotAction(new Date('2026-12-09T09:30:00Z'), now), null);
 });

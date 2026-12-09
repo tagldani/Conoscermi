@@ -4,11 +4,11 @@ Diario personale per la conoscenza di sé (PWA). Nessun dato personale deve esse
 
 ## Notifiche automatiche (anche ad app chiusa)
 
-Il workflow `.github/workflows/notifiche.yml` gira ogni 15 minuti su GitHub Actions ed esegue `scheduler/run.mjs`:
+Il workflow `.github/workflows/notifiche.yml` gira ogni ora su GitHub Actions ed esegue `scheduler/run.mjs`:
 
 - **Un istante per me**: orari casuali a 150–180 minuti, 08:00–20:00 Europe/Rome. Gli orari del giorno sono calcolati in modo deterministico, quindi ogni esecuzione ottiene gli stessi.
 - **Il bello che esiste**: lun–ven alle 07:15 e 18:15. Storie prese da feed italiani (`FEEDS` in `run.mjs`), archiviate in `stories.json` (solo titolo, breve estratto e link alla fonte). Se non c’è una storia nuova, l’invio si salta: nessuna ripetizione.
-- Ogni push viene consegnato a OneSignal con `send_after` fino a 90 minuti prima, così l’orario è preciso anche se il cron di GitHub ritarda. La `idempotency_key` deterministica impedisce i duplicati; il `ttl` fa scadere i richiami non consegnati entro 45 minuti.
+- Ogni push viene consegnato a OneSignal con `send_after` fino a 30 ore prima, così basta un’esecuzione al giorno e l’orario è preciso anche se il cron di GitHub ritarda. La `idempotency_key` deterministica impedisce i duplicati; il `ttl` fa scadere i richiami non consegnati entro 45 minuti.
 - Destinatario: **solo** l’iscrizione indicata nel segreto `ONESIGNAL_SUBSCRIPTION_ID`.
 - Preferenze: tag OneSignal `richiami` e `storie` (valore `1` = attivo), impostati dalla pagina `/push/`. Disattivando, i push già pianificati vengono annullati alla successiva esecuzione.
 - Nessun contenuto del diario viene mai inviato a OneSignal.

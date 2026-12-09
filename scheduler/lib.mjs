@@ -5,7 +5,7 @@ export const TZ = 'Europe/Rome';
 export const CONFIG = {
   reminders: { from: 8 * 60, to: 20 * 60, firstOffset: [5, 30], gap: [150, 180] },
   stories: { slots: [7 * 60 + 15, 18 * 60 + 15], weekdays: [1, 2, 3, 4, 5] },
-  lookaheadMin: 90,   // pianifica in OneSignal ciò che cade nei prossimi 90 minuti
+  lookaheadMin: 30 * 60, // pianifica in OneSignal tutto ciò che cade nelle prossime 30 ore: basta una sola esecuzione al giorno, anche se il cron di GitHub salta
   graceMin: 20,       // un richiamo saltato da un ritardo del cron si invia ancora se ha meno di 20 minuti
   reminderTtlSec: 45 * 60, // un richiamo non consegnato entro 45 minuti scade
   storyTtlSec: 6 * 3600,

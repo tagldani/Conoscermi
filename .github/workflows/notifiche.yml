@@ -2,7 +2,8 @@ name: Notifiche Conoscermi
 
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'   # ogni 15 minuti (minuti sfalsati: meno ritardi del cron GitHub)
+    - cron: '13 * * * *'   # ogni ora; i push sono già pianificati in OneSignal con 30 ore di anticipo
+    - cron: '41 4,15 * * *' # due passaggi di riserva al giorno
   workflow_dispatch:
     inputs:
       anteprima:

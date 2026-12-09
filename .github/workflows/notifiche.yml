@@ -1,0 +1,55 @@
+name: Notifiche Conoscermi
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'   # ogni 15 minuti (minuti sfalsati: meno ritardi del cron GitHub)
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Invia una notifica di prova'
+        type: choice
+        options: ['no', 'subito', 'tra 3 minuti']
+        default: 'no'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notifiche-conoscermi
+  cancel-in-progress: false
+
+jobs:
+  pianifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+      ONESIGNAL_SUBSCRIPTION_ID: ${{ secrets.ONESIGNAL_SUBSCRIPTION_ID }}
+      SCHEDULE_SALT: ${{ secrets.SCHEDULE_SALT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Prova manuale
+        if: github.event_name == 'workflow_dispatch' && inputs.prova != 'no'
+        env:
+          PROVA_RITARDO_MIN: ${{ inputs.prova == 'tra 3 minuti' && '3' || '0' }}
+        run: node scheduler/run.mjs test
+
+      - name: Scegli le storie positive
+        run: node scheduler/run.mjs select
+
+      - name: Salva l'archivio delle storie
+        run: |
+          if [ -n "$(git status --porcelain stories.json)" ]; then
+            git config user.name "conoscermi-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add stories.json
+            git commit -m "Il bello che esiste: nuova storia"
+            for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep 5; done
+          fi
+
+      - name: Pianifica i push
+        run: node scheduler/run.mjs send

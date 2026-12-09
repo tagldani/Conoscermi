@@ -1,4 +1,4 @@
-const CACHE='conoscermi-v4';
+const CACHE='conoscermi-v5';
 const ASSETS=['./','./index.html','./style.css','./app.js','./content.js','./vault.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'})));await self.skipWaiting();})());});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('conoscermi-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})());});

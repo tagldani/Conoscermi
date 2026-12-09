@@ -78,6 +78,25 @@ async function cancelPending(kind) {
   }
 }
 
+async function fetchCandidates() {
+  const out = [];
+  for (const f of FEEDS) {
+    try {
+      const r = await fetch(f.url, { headers: { 'User-Agent': 'Conoscermi/1.0 (+' + SITE + ')' }, signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const all = parseFeed(await r.text(), f.source);
+      const items = all.filter(i => isCandidate(i, { now: NOW, excludePaths: f.excludePaths }));
+      log('feed', f.source, all.length, 'voci,', items.length, 'candidate');
+      out.push(...items);
+    } catch (e) { log('feed non disponibile', f.source, e.message); }
+  }
+  return out;
+}
+
+async function preview() {
+  for (const i of await fetchCandidates()) log('candidata', i.source, '|', i.title, '|', i.link, '|', i.excerpt.slice(0, 120));
+}
+
 async function select() {
   const archive = await loadArchive();
   const days = [romeParts(NOW), romeParts(new Date(NOW.getTime() + 86400000))];
@@ -85,18 +104,7 @@ async function select() {
   for (const d of days) for (const slot of storySlots(d.date, d.weekday)) {
     if (!slotAction(slot.at, NOW)) continue;
     if (archive.stories.some(s => s.date === d.date && s.slot === slot.name)) continue;
-    if (!feedItems) {
-      feedItems = [];
-      for (const f of FEEDS) {
-        try {
-          const r = await fetch(f.url, { headers: { 'User-Agent': 'Conoscermi/1.0 (+' + SITE + ')' }, signal: AbortSignal.timeout(20000) });
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          const items = parseFeed(await r.text(), f.source).filter(i => isCandidate(i, { now: NOW, excludePaths: f.excludePaths }));
-          log('feed', f.source, items.length, 'candidati');
-          feedItems.push(...items);
-        } catch (e) { log('feed non disponibile', f.source, e.message); }
-      }
-    }
+    if (!feedItems) feedItems = await fetchCandidates();
     const story = chooseStory(feedItems, archive.stories, d.date + slot.name);
     if (!story) { log('nessuna storia nuova per', d.date, slot.name, '- salto, nessuna ripetizione'); continue; }
     const question = GRATITUDE[archive.stories.length % GRATITUDE.length];
@@ -149,6 +157,6 @@ async function test() {
 }
 
 const mode = process.argv[2];
-const fn = { select, send, test }[mode];
-if (!fn) { console.error('Uso: node scheduler/run.mjs select|send|test'); process.exit(2); }
+const fn = { select, send, test, preview }[mode];
+if (!fn) { console.error('Uso: node scheduler/run.mjs select|send|test|preview'); process.exit(2); }
 fn().catch(e => { console.error('::error::' + e.message); process.exit(1); });

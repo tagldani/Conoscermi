@@ -5,6 +5,10 @@ on:
     - cron: '7,22,37,52 * * * *'   # ogni 15 minuti (minuti sfalsati: meno ritardi del cron GitHub)
   workflow_dispatch:
     inputs:
+      anteprima:
+        description: 'Mostra nel log le storie candidate (non invia nulla)'
+        type: boolean
+        default: false
       prova:
         description: 'Invia una notifica di prova'
         type: choice
@@ -30,13 +34,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Prova manuale
         if: github.event_name == 'workflow_dispatch' && inputs.prova != 'no'
         env:
           PROVA_RITARDO_MIN: ${{ inputs.prova == 'tra 3 minuti' && '3' || '0' }}
         run: node scheduler/run.mjs test
+
+      - name: Anteprima storie
+        if: github.event_name == 'workflow_dispatch' && inputs.anteprima
+        run: node scheduler/run.mjs preview
 
       - name: Scegli le storie positive
         run: node scheduler/run.mjs select

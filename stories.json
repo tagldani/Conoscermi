@@ -10,7 +10,37 @@
    "source": "Corriere Buone Notizie",
    "published": "2026-12-06T17:00:33.000Z",
    "question": "C’è qualcosa, oggi, per cui provi riconoscenza?"
+  },
+  {
+   "date": "2026-12-10",
+   "slot": "mattina",
+   "title": "NEXO Sicilia: ad Agrigento i giovani arrivano per lavorare. E qualcuno sceglie di restare",
+   "excerpt": "Ogni anno circa 130 giovani provenienti dall'estero trascorrono alcuni mesi ad Agrigento per un tirocinio. NEXO Sicilia li accompagna nel lavoro, nella ricerca di una casa e nella conoscenza del territorio.",
+   "link": "https://www.italiachecambia.org/2026/12/nexo-sicilia-agrigento-giovani/",
+   "source": "Italia che Cambia",
+   "published": "2026-12-04T06:24:06.000Z",
+   "question": "Quale piccolo gesto gentile hai notato di recente?"
+  },
+  {
+   "date": "2026-12-10",
+   "slot": "sera",
+   "title": "L’ambulatorio popolare Milano sud, dove la salute è un diritto, non un privilegio di chi se la può permettere",
+   "excerpt": "Da un'iniziativa del collettivo ZAM - Zona Autonoma Milano nasce l'ambulatorio popolare Milano sud. L'obiettivo? Proporre un nuovo modello di salute che non sia escludente e che si prenda cura delle persone, senza distinzioni.",
+   "link": "https://www.italiachecambia.org/2026/12/ambulatorio-popolare-milano-sud/",
+   "source": "Italia che Cambia",
+   "published": "2026-12-09T06:58:48.000Z",
+   "question": "Chi ti è venuto in mente leggendo questa storia?"
+  },
+  {
+   "date": "2026-12-11",
+   "slot": "mattina",
+   "title": "“La Terra chiamò” può essere un nuovo inizio per il movimento per il clima in Italia",
+   "excerpt": "Una rete larga e inedita, un'impostazione propositiva e una piattaforma di richieste condivise: ecco perché la manifestazione di sabato a Roma potrebbe non restare un evento isolato.",
+   "link": "https://www.italiachecambia.org/news/la-terra-chiamo-movimento-clima/",
+   "source": "Italia che Cambia",
+   "published": "2026-12-07T08:06:20.000Z",
+   "question": "C’è qualcosa di buono che rischi di dare per scontato?"
   }
  ],
- "updated": "2026-12-09T14:33:08.692Z"
+ "updated": "2026-12-10T05:56:24.682Z"
 }

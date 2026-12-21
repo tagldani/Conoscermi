@@ -160,7 +160,37 @@
    "source": "Italia che Cambia",
    "published": "2026-12-18T06:29:00.000Z",
    "question": "C’è qualcosa, oggi, per cui provi riconoscenza?"
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "sera",
+   "title": "Caro amico ti scrivo, ovvero quale desiderio di futuro",
+   "excerpt": "",
+   "link": "https://www.corriere.it/newsletter/buone-notizie/26_dicembre_21/natale-2026quale-desiderio-di-futuro-9dc82797-9554-49b4-bcf8-f09eb7f94xlk.shtml",
+   "source": "Corriere Buone Notizie",
+   "published": "2026-12-21T09:40:16.000Z",
+   "question": "Quale piccolo gesto gentile hai notato di recente?"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "mattina",
+   "title": "Economia sociale, le tre proposte degli esperti Ue per sbloccare i finanziamenti",
+   "excerpt": "Dà lavoro ad almeno 11,5 milioni di persone, ma fatica ad accedere ai capitali. Un report redatto da Banca Etica e Impact Europe per la Commissione UE propone tre strade per finanziare l'economia sociale.",
+   "link": "https://www.italiachecambia.org/news/economia-sociale-proposte-finanziamenti/",
+   "source": "Italia che Cambia",
+   "published": "2026-12-21T09:26:15.000Z",
+   "question": "Chi ti è venuto in mente leggendo questa storia?"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "sera",
+   "title": "L’albero di Natale solare: un metro di led e un pannello per accendere le feste con il Sole",
+   "excerpt": "Nel periodo più buio dell'anno, Fabio Bussonati fa i conti: un metro quadrato di fotovoltaico e una striscia di led bastano per illuminare un albero di Natale e la strada di casa, per anni e senza bollette.",
+   "link": "https://www.italiachecambia.org/2026/12/albero-di-natale-solare/",
+   "source": "Italia che Cambia",
+   "published": "2026-12-21T06:30:00.000Z",
+   "question": "C’è qualcosa di buono che rischi di dare per scontato?"
   }
  ],
- "updated": "2026-12-20T04:54:07.282Z"
+ "updated": "2026-12-21T12:19:42.320Z"
 }
